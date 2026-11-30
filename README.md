@@ -20,7 +20,7 @@ no account and does not collect or send any data.
 
 ```
 index.html            Hebrew home page (GitHub Pages)
-assets/fonts/         Baloo 2 font and its OFL license
+assets/fonts/         Baloo 2 and Fredoka fonts with their OFL licenses
 marble/               Experiences built with the Marble Builder skill
   CREDITS.md          Attribution for Marble material
   <experience>/index.html     the game
@@ -39,5 +39,5 @@ See [marble/CREDITS.md](marble/CREDITS.md) for full attribution.
 
 Content in this repository is licensed under
 [CC BY-SA 4.0](LICENSE). The experiences in `marble/` adapt Marble material;
-see [marble/CREDITS.md](marble/CREDITS.md). The Baloo 2 font is under the
-[SIL Open Font License](assets/fonts/OFL.txt).
+see [marble/CREDITS.md](marble/CREDITS.md). The Baloo 2 and Fredoka fonts are under the
+[SIL Open Font License](assets/fonts/).
