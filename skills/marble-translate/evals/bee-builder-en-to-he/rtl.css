@@ -1,0 +1,13 @@
+/* RTL mirroring for Bee builder shell (scene art is not mirrored: in-scene directions stay true). */
+html[dir=rtl] header{left:auto;right:32px}
+html[dir=rtl] .progress{left:auto;right:32px}
+html[dir=rtl] #explanation{left:auto;right:40px;border-left:0;border-right:4px solid #d5a33c;background:linear-gradient(270deg,#fdfcfaed,#fdfcfa00)}
+html[dir=rtl] #instruction{text-align:right}
+html[dir=rtl] #restart{right:auto;left:24px}
+html[dir=rtl] .cover-copy{left:auto;right:7%}
+html[dir=rtl] #coverArt{right:auto;left:-5%}
+html[dir=rtl] path[d="M4 12h15m-6-6 6 6-6 6"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
+html[dir=rtl] #vocab-popover{text-align:right}
+@media(max-width:800px){html[dir=rtl] header{right:20px}html[dir=rtl] .progress{right:20px}html[dir=rtl] #restart{left:12px}
+html[dir=rtl] #explanation{right:20px;padding:0 14px 0 0;border-right-width:3px;background:transparent}
+html[dir=rtl] .cover-copy{right:24px;left:24px}html[dir=rtl] #coverArt{left:-9%}}

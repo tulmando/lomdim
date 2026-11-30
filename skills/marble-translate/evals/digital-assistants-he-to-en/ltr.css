@@ -1,0 +1,13 @@
+/* LTR mirroring of the Hebrew (RTL) shell. The scene layout is direction-aware in app.js. */
+html[dir=ltr] header{right:auto;left:32px}
+html[dir=ltr] #explanation{right:auto;left:40px;border-right:0;border-left:4px solid #8bc8fa;background:linear-gradient(90deg,#fdfcfaed,#fdfcfa00)}
+html[dir=ltr] #world{inset:80px 16px 120px 450px}
+html[dir=ltr] #restart{left:auto;right:24px}
+html[dir=ltr] .cover-copy{right:auto;left:7%}
+html[dir=ltr] #coverArt{left:auto;right:-2%}
+html[dir=ltr] .control svg.ic path[d^="M5 12h14M13 6"],html[dir=ltr] .control svg.ic path[d^="M19 12H5M11 6"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
+html[dir=ltr] .control.pic span{display:inline-block}html[dir=ltr] .control.pic span::first-letter{text-transform:uppercase}
+@media(max-width:800px){html[dir=ltr] header{left:20px}html[dir=ltr] #restart{right:12px}
+html[dir=ltr] #explanation{left:20px;padding:0 0 0 14px;border-left-width:3px;background:transparent}
+html[dir=ltr] #world{inset:200px 4px 160px 4px}
+html[dir=ltr] .cover-copy{left:24px;right:24px}html[dir=ltr] #coverArt{right:auto;left:-6%}}

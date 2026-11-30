@@ -21,6 +21,8 @@ no account and does not collect or send any data.
 ```
 index.html            Hebrew home page (GitHub Pages)
 assets/fonts/         Baloo 2 and Fredoka fonts with their OFL licenses
+skills/               Agent skills used to make the experiences
+  marble-translate/   Translate a Marble experience between languages (with evals)
 marble/               Experiences built with the Marble Builder skill
   CREDITS.md          Attribution for Marble material
   <experience>/index.html     the game

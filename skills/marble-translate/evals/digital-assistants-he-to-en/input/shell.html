@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך עוזר דיגיטלי עונה</title>
+<style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:400 800;font-display:block;src:url(data:font/ttf;base64,__FONT__) format('truetype')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:block;src:url(data:font/ttf;base64,__FONT_HE__) format('truetype')}
+:root{font-family:'Baloo 2','Fredoka',sans-serif;color:#23202e;background:#f4efe4;font-synthesis:none;--outline:#242722;--focus:#774dc7}
+*{box-sizing:border-box}body{margin:0}
+button{font:500 18px 'Baloo 2','Fredoka',sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+main{position:relative;isolation:isolate;width:100%;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 30% 55%,#eaf5f1 0,#f6f1e6 62%)}
+header{position:absolute;z-index:3;right:32px;top:24px;max-width:calc(100% - 110px);pointer-events:none}
+h1{font-size:21px;font-weight:500;letter-spacing:-.3px;margin:0;line-height:1.2}
+#explanation{position:absolute;z-index:3;top:24%;right:40px;width:min(28vw,390px);padding:18px 20px;border-right:4px solid #8bc8fa;background:linear-gradient(270deg,#fdfcfaed,#fdfcfa00);pointer-events:none}
+#explanation .vocab-term{pointer-events:auto}
+#instruction{font-weight:550;font-size:clamp(27px,2.45vw,36px);letter-spacing:-.5px;line-height:1.2;margin:0;text-wrap:pretty}
+#world{position:absolute;inset:80px 450px 120px 16px;display:flex;align-items:center;justify-content:center}
+#scene{width:100%;height:100%;overflow:visible;touch-action:manipulation}
+#scene text{font-family:'Baloo 2','Fredoka',sans-serif;font-weight:550}
+#controls{position:absolute;z-index:5;bottom:30px;left:24px;right:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.control{position:relative;min-height:50px;border:2px solid var(--outline);border-radius:22px;padding:10px 18px;background:#fdfcfa;box-shadow:0 4px 0 var(--outline);display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .12s,box-shadow .12s,translate .12s}
+.control svg.ic{width:23px;height:23px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.control svg.pi{width:46px;height:46px;flex-shrink:0;overflow:visible}
+.control.pic{padding:6px 16px 6px 12px}
+.control:hover{background:#fff;translate:0 -2px}
+.control:active{translate:0 3px;box-shadow:0 1px 0 var(--outline)}
+.control[aria-pressed=true]{background:#ffda72;box-shadow:0 4px 0 var(--outline),inset 0 0 0 3px #fff}
+.control.primary{background:#f42324;color:#fff;border-color:#8b0023;box-shadow:0 4px 0 #8b0023}
+.control.primary:hover{background:#d61922}.control.primary:active{box-shadow:0 1px 0 #8b0023}
+.control:disabled{opacity:.45;cursor:default;translate:none}
+.control.quiet{background:#ffffff99;box-shadow:none;border-color:transparent}
+.control.quiet:hover{background:#fff}
+button:focus-visible,[role=button]:focus-visible{outline:4px solid var(--focus);outline-offset:5px}
+.badge{position:absolute;top:-9px;left:-9px;width:24px;height:24px;border-radius:50%;background:#1fa20d;border:2px solid var(--outline);display:grid;place-items:center}
+.badge svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.badge.x{background:#fdae1c}.badge.x svg{stroke:#23202e}
+#restart{position:absolute;z-index:5;left:24px;top:22px;width:44px;height:44px;min-height:44px;padding:0;border-radius:22px;gap:0}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s both}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.think .bulb{animation:blink .28s steps(2) infinite}.think .led{animation:blink .4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.shake{animation:shake .5s ease-in-out 2}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.glow{animation:glow 1s ease-in-out infinite}@keyframes glow{50%{opacity:.35}}
+.dim{opacity:.18;transition:opacity .5s}.lit{transition:opacity .5s}
+@media(max-width:800px){header{right:20px;top:20px;max-width:calc(100% - 80px)}h1{font-size:17px}#restart{left:12px;top:14px}
+#explanation{top:62px;right:20px;width:calc(100% - 40px);padding:0 14px 0 0;border-right-width:3px;background:transparent}
+#instruction{font-size:clamp(22px,5.9vw,28px);line-height:1.17;letter-spacing:-.3px}
+#world{inset:200px 4px 160px 4px}#controls{bottom:20px;left:10px;right:10px;gap:8px}.control{font-size:16px;padding:10px 13px;border-radius:18px;gap:6px}.control.pic{padding:4px 10px 4px 8px}.control svg.pi{width:38px;height:38px}main{min-height:660px}}
+@media(max-height:700px) and (min-width:801px){header{top:14px}h1{font-size:17px}#explanation{padding:10px 14px}#instruction{font-size:26px}#world{top:60px;bottom:96px}#controls{bottom:18px}main{min-height:560px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* cover */
+#cover{position:absolute;inset:0;z-index:10;overflow:hidden;background:radial-gradient(ellipse at 28% 60%,#dff1ec 0,#f6f1e6 60%)}
+#cover[hidden]{display:none}main[data-screen=cover]{min-height:0}main[data-screen=cover]>:not(#cover){display:none!important}
+.cover-copy{position:absolute;z-index:2;right:7%;top:27%;width:42%;pointer-events:none}
+#coverQuestion{font-size:clamp(50px,5.4vw,80px);font-weight:550;line-height:1.06;letter-spacing:-1px;text-wrap:balance;color:#23202e;margin:0;max-width:620px}
+#coverQuestion .vocab-term{pointer-events:auto}
+#coverStart{margin-top:32px;min-height:58px;padding:13px 23px;font-size:20px;pointer-events:auto}
+#coverArt{position:absolute;left:-2%;top:0;width:56%;height:100%;overflow:visible;pointer-events:none}
+@media(max-width:800px){.cover-copy{left:24px;right:24px;top:6%;width:auto}#coverQuestion{font-size:clamp(36px,10vw,56px);max-width:550px}#coverArt{top:31%;left:-6%;width:112%;height:56%}#coverStart{position:fixed;bottom:36px;left:50%;translate:-50% 0;margin:0;white-space:nowrap;font-size:18px}#coverStart:hover{translate:-50% -2px}#coverStart:active{translate:-50% 3px}}
+@media(max-height:650px) and (min-width:801px){.cover-copy{top:20%}#coverQuestion{font-size:52px}#coverStart{margin-top:22px}}
+html[dir=rtl] #vocab-popover{text-align:right;padding:18px 20px 20px 52px}html[dir=rtl] #vocab-close{left:4px;right:auto}
+/* LTR: mirror the right-to-left composition, keep pictures and text readable */
+html[dir=ltr] #scene,html[dir=ltr] #coverArt{transform:scaleX(-1)}
+html[dir=ltr] #scene text,html[dir=ltr] #coverArt text,html[dir=ltr] #scene .keep,html[dir=ltr] #coverArt .keep{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<main aria-label="חקירה: איך עוזר דיגיטלי יודע מה לענות" data-screen="cover">
+<section id="cover" aria-labelledby="coverQuestion">
+  <svg id="coverArt" viewBox="0 0 800 760" aria-hidden="true"></svg>
+  <div class="cover-copy"><h1 id="coverQuestion">איך ג׳מיני וצ׳אט GPT יודעים מה לענות?</h1>
+  <button id="coverStart" class="control primary" type="button"></button></div>
+</section>
+<header><h1 id="stageTitle">המכונה המדברת</h1></header>
+<button id="restart" class="control quiet" type="button" aria-label="מההתחלה"></button>
+<aside id="explanation"><p id="instruction" aria-live="polite"></p></aside>
+<div id="world"><svg id="scene" viewBox="0 0 760 520" role="img" aria-label="המכונה המדברת"></svg></div>
+<div id="controls" aria-label="פעולות"></div>
+</main>
+<script>
+(()=>{const P=['','ה','ו','ב','ל','מ','כ','ש','וה','לה','מה','בה'];const F=l=>l.flatMap(w=>P.map(p=>p+w));
+window.learningVocabularyOptions={strings:{regionLabel:'משמעות המילה',explain:w=>'הסבר: '+w,closeLabel:'סגירה'},entries:[
+['עוזר דיגיטלי',F(['עוזר דיגיטלי','עוזרים דיגיטליים']),'תוכנה במחשב או בטלפון. כותבים או אומרים לה משהו, והיא עונה במילים.'],
+['ג׳מיני',F(['ג׳מיני',"ג'מיני"]),'עוזר דיגיטלי שחברת גוגל בנתה.'],
+['צ׳אט GPT',F(['צ׳אט GPT',"צ'אט GPT"]),'עוזר דיגיטלי שחברת OpenAI בנתה.'],
+['טקסט',F(['טקסט','טקסטים']),'מילים כתובות, כמו בספר, במכתב או באתר.'],
+['תוכנה',F(['תוכנה','תוכנות']),'רשימת הוראות שמחשב עושה, צעד אחרי צעד.'],
+['מחשב',F(['מחשב','מחשבים']),'מכונה שעושה הוראות. גם טלפון וטאבלט הם סוג של מחשב.'],
+['נפוץ',F(['נפוץ','נפוצה','שהכי נפוץ']),'משהו שמופיע הרבה פעמים.'],
+['נדיר',F(['נדיר','נדירה']),'משהו שמופיע רק מעט פעמים.']
+]};})();
+__VOCABULARY__
+__APP__
+</script>
+</body>
+</html>
