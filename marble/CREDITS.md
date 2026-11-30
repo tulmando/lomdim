@@ -12,10 +12,12 @@ component styling) are adapted from Marble material:
 Adapted and translated to Hebrew. Changes include new activities, artwork,
 Hebrew text and right-to-left layout.
 
-## Font
+## Fonts
 
-Baloo 2 © The Baloo 2 Project Authors (https://github.com/EkType/Baloo2),
-SIL Open Font License 1.1. The font is embedded in each HTML file together with
-its license notice. A copy of the license is in [`../assets/fonts/OFL.txt`](../assets/fonts/OFL.txt).
+- Baloo 2 © The Baloo 2 Project Authors (https://github.com/EkType/Baloo2), SIL Open Font License 1.1. Used for Latin text.
+- Fredoka © The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One), SIL Open Font License 1.1. Used for Hebrew text, since Baloo 2 has no Hebrew glyphs.
+
+Both fonts are embedded in each HTML file together with their license notices.
+Copies of the licenses are in [`../assets/fonts/`](../assets/fonts/).
 
 This project is not affiliated with or endorsed by Marble.
