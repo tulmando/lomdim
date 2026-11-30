@@ -1,7 +1,8 @@
 # Credits
 
 The learning experiences in this folder were built with the
-[Marble Builder](https://github.com/withmarbleapp/os-taxonomy) skill.
+[Marble Builder](https://withmarble.com/marble-builder/) skill
+([source](https://github.com/withmarbleapp/os-taxonomy/tree/main/.agents/skills/marble-builder)).
 
 Parts of each experience (the word-help script `vocabulary.js` and the
 component styling) are adapted from Marble material:

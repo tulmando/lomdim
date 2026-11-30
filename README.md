@@ -27,6 +27,14 @@ marble/               Experiences built with the Marble Builder skill
   <experience>/parents.html   short guide for parents (where available)
 ```
 
+## Credits
+
+The experiences in `marble/` were built with the
+[Marble Builder](https://withmarble.com/marble-builder/) skill by
+[Marble](https://withmarble.com)
+([skill source](https://github.com/withmarbleapp/os-taxonomy/tree/main/.agents/skills/marble-builder)).
+See [marble/CREDITS.md](marble/CREDITS.md) for full attribution.
+
 ## License
 
 Content in this repository is licensed under
