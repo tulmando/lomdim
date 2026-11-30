@@ -1,2 +1,35 @@
-# lomdim
+# lomdim · לומדים
+
+חוויות למידה אינטראקטיביות לילדים, בעברית. חינמי, בלי הרשמה ובלי פרסומות.
+
 Free interactive learning experiences for kids, in Hebrew.
+
+**Site:** https://tulmando.github.io/lomdim/
+
+## Experiences
+
+| | Ages | Play | For parents |
+|---|---|---|---|
+| למה דבורים בונות משושים? (Why do bees build hexagons?) | 6–9 | [marble/bees](marble/bees/) | |
+| איך ג׳מיני וצ׳אט GPT יודעים מה לענות? (How do digital assistants answer?) | 7–9 | [marble/digital-assistants](marble/digital-assistants/) | [parents.html](marble/digital-assistants/parents.html) |
+
+Each experience is a single self-contained HTML file. It works offline, needs
+no account and does not collect or send any data.
+
+## Structure
+
+```
+index.html            Hebrew home page (GitHub Pages)
+assets/fonts/         Baloo 2 font and its OFL license
+marble/               Experiences built with the Marble Builder skill
+  CREDITS.md          Attribution for Marble material
+  <experience>/index.html     the game
+  <experience>/parents.html   short guide for parents (where available)
+```
+
+## License
+
+Content in this repository is licensed under
+[CC BY-SA 4.0](LICENSE). The experiences in `marble/` adapt Marble material;
+see [marble/CREDITS.md](marble/CREDITS.md). The Baloo 2 font is under the
+[SIL Open Font License](assets/fonts/OFL.txt).
