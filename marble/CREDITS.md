@@ -12,6 +12,15 @@ component styling) are adapted from Marble material:
 Adapted and translated to Hebrew. Changes include new activities, artwork,
 Hebrew text and right-to-left layout.
 
+## Moon visit (Hebrew)
+
+`moon-visit/` is a Hebrew translation of Marble's
+[Moon visit](https://withmarble.com/marble-builder/examples/moon-visit/) example
+(© Generative Spark, Inc. (Marble), CC BY-SA 4.0), converted from English with the
+[`marble-translate`](../skills/marble-translate/) skill. Text, word help, direction and
+font were localized; the interaction, 3D scene and assessment are Marble's. It bundles
+Three.js (MIT); the license notice is embedded in the HTML.
+
 ## Fonts
 
 - Baloo 2 © The Baloo 2 Project Authors (https://github.com/EkType/Baloo2), SIL Open Font License 1.1. Used for Latin text.

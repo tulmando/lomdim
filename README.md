@@ -12,6 +12,9 @@ Free interactive learning experiences for kids, in Hebrew.
 |---|---|---|---|
 | למה דבורים בונות משושים? (Why do bees build hexagons?) | 6–9 | [marble/bees](marble/bees/) | |
 | איך ג׳מיני וצ׳אט GPT יודעים מה לענות? (How do digital assistants answer?) | 7–9 | [marble/digital-assistants](marble/digital-assistants/) | [parents.html](marble/digital-assistants/parents.html) |
+| למה אפשר לראות את הירח ביום? (Why can we see the Moon in daytime?) | 7–9 | [marble/moon-visit](marble/moon-visit/) | |
+
+`marble/moon-visit` is Marble's [Moon visit](https://withmarble.com/marble-builder/examples/moon-visit/) example, converted from English to Hebrew with the [`marble-translate`](skills/marble-translate/) skill.
 
 Each experience is a single self-contained HTML file. It works offline, needs
 no account and does not collect or send any data.

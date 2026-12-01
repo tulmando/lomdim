@@ -20,6 +20,7 @@ const ctx = (src, a, b) => src.slice(Math.max(0, a - 50), Math.min(src.length, b
 // Heuristic: does this literal look like prose a learner could see?
 function looksUi(t) {
   if (!LETTER.test(t)) return false;
+  if (/\b(void main|uniform|varying|gl_Position|gl_FragColor|precision (high|medium|low)p)\b/.test(t)) return false; // GLSL shader code
   if (t.trim().length < 2 || /^use strict$/.test(t) || /^\(/.test(t)) return false; // directives, media queries
   if (/^\s*</.test(t)) return />[^<>]*\p{L}[^<>]*</u.test(t);  // markup: only if it wraps visible text
   if (/^[a-z][a-zA-Z0-9]*$/.test(t)) return false;          // identifier / key / icon name

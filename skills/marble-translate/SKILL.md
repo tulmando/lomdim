@@ -89,8 +89,18 @@ existing translations, then apply again.
 embeds Baloo 2, the script font, marble-ui.css, the localized vocabulary and the
 app into one offline HTML, sets `lang`/`dir`, and keeps all license notices
 (add example-specific notices, e.g. Bee builder's anidoodle files, via `notices`).
-Sources with `import`s need bundling first (the marble-builder examples use
-esbuild; see `examples/build.mjs`).
+**Sources with `import`s** (Three.js examples such as Moon visit, which also import the
+shared `../../opening.mjs` and `../../vocabulary.js`): copy the example folder *and* the
+shared modules into an input tree, extract from every file (`*.js`, `*.mjs`, the shared
+modules), apply to the tree, then bundle and build:
+```sh
+node scripts/bundle.mjs <work>/source <example>/source/app.js <work>/bundled   # installs pinned esbuild/three once
+```
+Point `locale.json` `src` at `<work>/bundled` and add `bundled/THREE-LICENSE.txt` to
+`notices`. Bundled apps import word help themselves, so the build prepends the
+localized vocabulary options to the app. In 3D scenes keep the scene and its controls
+spatial (do not mirror); mirror only panels, text and navigational arrows, including the
+cover's start arrow (`#opening-start`).
 
 **Reading direction of the scene.** When direction changes, the *composition*
 should read the new way too (flow from books → machine → drawers, "cat → fish"),
@@ -130,7 +140,8 @@ Report what was and was not tested.
 
 ## Evals
 
-`evals/` holds two end-to-end cases (Hebrew → English, English → Hebrew) and a runner.
+`evals/` holds three end-to-end cases (Hebrew → English, English → Hebrew for a 2D and a
+bundled Three.js example) and a runner.
 Re-run them after changing a script: `sh evals/run.sh evals/<case>`. See `evals/README.md`.
 
 ## Known limits

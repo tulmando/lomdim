@@ -1,0 +1,11 @@
+/* RTL for Moon visit: panels mirror; the 3D scene and the arrow-key rotation stay spatial (not mirrored). */
+html[dir=rtl] header{left:auto;right:32px}
+html[dir=rtl] #progress{left:auto;right:32px}
+html[dir=rtl] #explanation{border-left:0;border-right:4px solid #8bc8fa;text-align:right}
+html[dir=rtl] body.sky.day #explanation{background:linear-gradient(270deg,#fdfcfaed,#fdfcfa00)}
+html[dir=rtl] #next,html[dir=rtl] #reset,html[dir=rtl] #hint{right:auto;left:5vw}
+html[dir=rtl] .icon path[d="m9 5 7 7-7 7"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
+html[dir=rtl] #vocab-popover{text-align:right}
+@media(max-width:800px){html[dir=rtl] header{left:auto;right:20px}html[dir=rtl] #progress{left:auto;right:20px}
+html[dir=rtl] #explanation{left:auto;right:20px;padding:0 14px 0 0;border-right-width:3px}}
+html[dir=rtl] #opening-start path[d^="M4 12h15"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}

@@ -32,12 +32,17 @@ let vocab = fs.readFileSync(path.join(MB, 'examples/vocabulary.js'), 'utf8');
 vocab = withFont(vocab);
 if (cfg.vocabularyOptions) vocab = read(cfg.vocabularyOptions) + '\n' + vocab;
 
-let html = read(path.join(cfg.src, 'shell.html'))
+// Shells with a __VOCABULARY__ slot get the helper injected; bundled apps (that import
+// vocabulary.js themselves) get only the localized options, prepended to the app.
+const shellSrc = read(path.join(cfg.src, 'shell.html'));
+let appCode = read(path.join(cfg.src, 'app.js'));
+if (!shellSrc.includes('__VOCABULARY__') && cfg.vocabularyOptions) appCode = read(cfg.vocabularyOptions) + '\n' + appCode;
+let html = shellSrc
   .replace(/<html lang="[^"]*"( dir="[^"]*")?>/, `<html lang="${cfg.lang}" dir="${cfg.dir || 'ltr'}">`)
   .replace('__FONT__', () => baloo)
   .replace('__CSS__', () => withFont(css))
   .replace('__VOCABULARY__', () => safe(vocab))
-  .replace('__APP__', () => safe(read(path.join(cfg.src, 'app.js'))));
+  .replace('__APP__', () => safe(appCode));
 html = withFont(html);
 for (const [from, to] of cfg.replace || []) html = html.split(from).join(to);
 if (cfg.title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${cfg.title}</title>`);
@@ -51,5 +56,5 @@ for (const n of cfg.notices || []) notices += '\n\n' + read(n);
 html = html.replace('</head>', () => `<script type="text/plain" id="asset-licenses">${notices}</script></head>`);
 fs.mkdirSync(path.dirname(R(cfg.out)), { recursive: true });
 fs.writeFileSync(R(cfg.out), html);
-const left = html.match(/__[A-Z]+__/g);
+const left = html.match(/__(FONT|FONT_[A-Z]+|CSS|VOCABULARY|APP)__/g);
 console.log(`built ${cfg.out} (${(html.length / 1024).toFixed(0)} KB)${left ? ' WARNING placeholders left: ' + left.join(',') : ''}`);
