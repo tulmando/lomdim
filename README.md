@@ -14,6 +14,7 @@ Free interactive learning experiences for kids, in Hebrew.
 | איך ג׳מיני וצ׳אט GPT יודעים מה לענות? (How do digital assistants answer?) | 7–9 | [marble/digital-assistants](marble/digital-assistants/) | [parents.html](marble/digital-assistants/parents.html) |
 | למה אפשר לראות את הירח ביום? (Why can we see the Moon in daytime?) | 7–9 | [marble/moon-visit](marble/moon-visit/) | |
 | למה משפיענים מראים לנו צעצועים חדשים? (Why do influencers show us new toys?) | 7–10 | [marble/influencer](marble/influencer/) | [parents.html](marble/influencer/parents.html) |
+| כמה יבשות יש על כדור הארץ? (How many continents are there on Earth?) | 7–8 | [marble/continents](marble/continents/) | [parents.html](marble/continents/parents.html) |
 
 `marble/moon-visit` is Marble's [Moon visit](https://withmarble.com/marble-builder/examples/moon-visit/) example, converted from English to Hebrew with the [`marble-translate`](skills/marble-translate/) skill.
 
