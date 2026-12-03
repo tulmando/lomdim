@@ -14,7 +14,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% 0,#dff1ec 0,var(--paper)
 .wrap{max-width:960px;margin:0 auto;padding:56px 20px 48px}
 h1{font-size:clamp(44px,7vw,72px);font-weight:600;line-height:1;margin:0;letter-spacing:-1px}
 .lead{font-size:clamp(20px,2.4vw,24px);font-weight:500;color:var(--muted);margin:12px 0 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
 .card{background:var(--card);border:2px solid var(--outline);border-radius:26px;box-shadow:0 5px 0 var(--outline);overflow:hidden;display:flex;flex-direction:column}
 .art{height:180px;display:grid;place-items:center;border-bottom:2px solid var(--outline)}
 .art svg{width:150px;height:150px}
@@ -28,6 +28,18 @@ h2{font-size:26px;font-weight:600;line-height:1.15;margin:0}
 .btn.primary{background:#f42324;color:#fff;border-color:#8b0023;box-shadow:0 4px 0 #8b0023}
 .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn:focus-visible{outline:4px solid #774dc7;outline-offset:4px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 28px}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;min-height:48px;padding:8px 46px 8px 16px;border:2px solid var(--outline);border-radius:20px;background:#fdfcfa;color:var(--ink);font:500 18px 'Baloo 2','Fredoka',sans-serif;box-shadow:0 3px 0 var(--outline)}
+.search input:focus-visible{outline:4px solid #774dc7;outline-offset:3px}
+.search svg{position:absolute;right:15px;top:50%;translate:0 -50%;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.ages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0}
+.ages legend{float:right;font-weight:600;margin-left:6px}
+.age{min-width:42px;min-height:42px;padding:4px 10px;border:2px solid var(--outline);border-radius:14px;background:#fdfcfa;color:var(--ink);font:600 17px 'Baloo 2','Fredoka',sans-serif;cursor:pointer}
+.age[aria-pressed=true]{background:#ffcf3f}
+.age:focus-visible{outline:4px solid #774dc7;outline-offset:3px}
+.empty{color:var(--muted);font-size:20px;text-align:center;padding:24px 0}
+.card[hidden]{display:none}
 footer{margin-top:48px;color:var(--muted);font-size:15px;line-height:1.6}
 footer a{color:inherit}
 </style>
@@ -36,6 +48,14 @@ footer a{color:inherit}
 <div class="wrap">
 <h1>לומדים</h1>
 <p class="lead">חוויות למידה קטנות לילדים, בעברית. חינמי, בלי הרשמה ובלי פרסומות.</p>
+
+<div class="filters" role="search">
+ <label class="search"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">חיפוש</span>
+  <input id="q" type="search" placeholder="חיפוש: ירח, מפות, משושים..." autocomplete="off">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></label>
+ <fieldset class="ages" id="ages"><legend>גיל:</legend></fieldset>
+</div>
+<p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל אחר או מילה אחרת.</p>
 
 <div class="grid">
  <article class="card">
@@ -134,5 +154,23 @@ footer a{color:inherit}
  נבנו בעזרת <a href="https://withmarble.com/marble-builder/">Marble Builder</a> של <a href="https://withmarble.com">Marble</a>. התוכן משותף תחת רישיון <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.he">CC BY-SA 4.0</a>. הגופנים Baloo 2 ו-Fredoka תחת רישיון SIL OFL. <a href="https://github.com/tulmando/lomdim">קוד המקור</a>.
 </footer>
 </div>
+<script>
+// Filters: age (from each card's "גילאי X עד Y") and free text over title + subtitle.
+(()=>{
+ const cards=[...document.querySelectorAll('.grid .card')],q=document.getElementById('q'),ages=document.getElementById('ages'),empty=document.getElementById('empty');
+ // Hebrew-friendly matching: lowercase, drop niqqud and geresh/quote marks, unify dashes and spaces.
+ const norm=t=>t.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/["'׳״`]/g,'').replace(/[-–־]/g,' ').replace(/\s+/g,' ').trim();
+ const data=cards.map(c=>{const meta=c.querySelector('.meta')?.textContent||'',m=meta.match(/(\d+)\D+(\d+)/);
+  return{c,lo:m?+m[1]:0,hi:m?+m[2]:99,text:norm((c.querySelector('h2')?.textContent||'')+' '+meta)}});
+ const lo=Math.min(...data.map(d=>d.lo)),hi=Math.max(...data.map(d=>d.hi));let age=null;
+ const mk=(label,v,aria)=>{const b=document.createElement('button');b.type='button';b.className='age';b.textContent=label;b.setAttribute('aria-pressed',v===null);if(aria)b.setAttribute('aria-label',aria);
+  b.onclick=()=>{age=v;ages.querySelectorAll('.age').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()};ages.append(b)};
+ mk('הכול',null,'כל הגילאים');for(let a=lo;a<=hi;a++)mk(String(a),a,'גיל '+a);
+ function apply(){const words=norm(q.value).split(' ').filter(Boolean);let shown=0;
+  for(const d of data){const ok=(age===null||(age>=d.lo&&age<=d.hi))&&words.every(w=>d.text.includes(w));d.c.hidden=!ok;shown+=ok}
+  empty.hidden=shown>0}
+ q.addEventListener('input',apply);
+})();
+</script>
 </body>
 </html>
