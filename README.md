@@ -16,6 +16,7 @@ Free interactive learning experiences for kids, in Hebrew.
 | למה משפיענים מראים לנו צעצועים חדשים? (Why do influencers show us new toys?) | 7–10 | [marble/influencer](marble/influencer/) | [parents.html](marble/influencer/parents.html) |
 | כמה יבשות יש על כדור הארץ? (How many continents are there on Earth?) | 7–8 | [marble/continents](marble/continents/) | [parents.html](marble/continents/parents.html) |
 | למה יש כל כך הרבה סוגים של מפות? (Why are there so many kinds of maps?) | 11–12 | [marble/maps](marble/maps/) | [parents.html](marble/maps/parents.html) |
+| למה סביבון לא נופל כשהוא מסתובב? (Why doesn't a spinning dreidel fall?) | 7–10 | [marble/sevivon](marble/sevivon/) | [parents.html](marble/sevivon/parents.html) |
 
 `marble/moon-visit` is Marble's [Moon visit](https://withmarble.com/marble-builder/examples/moon-visit/) example, converted from English to Hebrew with the [`marble-translate`](skills/marble-translate/) skill.
 
