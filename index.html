@@ -66,7 +66,7 @@ footer a{color:inherit}
 <p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל, נושא או מילה אחרת, או <a href="https://docs.google.com/document/d/1KAjxsxzO2NL_MjzMVqXNSyvsJZ3-mDFgPPoUEmMGlKg/edit" target="_blank" rel="noopener">הציעו לנו רעיון</a>.</p>
 
 <div class="grid">
- <article class="card" data-tags="טבע,בעלי חיים,מדעים,מתמטיקה">
+ <article class="card" data-tags="טבע,בעלי חיים,מדעים,מתמטיקה,חידות ואתגרים">
   <div class="art" style="background:#fbf0cf">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#3a2410" stroke-width="5" stroke-linejoin="round">
     <path d="M75 20 L107 38 V74 L75 92 L43 74 V38Z" fill="#f6b93b"/>
@@ -119,7 +119,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card" data-tags="טכנולוגיה">
+ <article class="card" data-tags="טכנולוגיה,כסף ופרסום">
   <div class="art" style="background:#fde3e0">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <rect x="40" y="12" width="70" height="126" rx="14" fill="#2b2238"/>
@@ -155,7 +155,7 @@ footer a{color:inherit}
    </div>
   </div>
  </article>
- <article class="card" data-tags="גאוגרפיה,מפות">
+ <article class="card" data-tags="גאוגרפיה,מפות,מתמטיקה">
   <div class="art" style="background:#f6eed6">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <rect x="22" y="30" width="106" height="90" rx="14" fill="#fdfcfa"/>
@@ -215,7 +215,7 @@ footer a{color:inherit}
   return{c,tags,lo:m?+m[1]:0,hi:m?+m[2]:99,text:norm((c.querySelector('h2')?.textContent||'')+' '+meta+' '+tags.join(' '))}});
  // Topic tags: one chip row per card, plus a topic filter built from all tags in use.
  // The full topic list, in display order. The filter row shows only topics that at least one experience uses.
- const TAGS=['חנוכה','פסח','פורים','ראש השנה','יום העצמאות','חגים','מדעים','פיזיקה','חלל','טבע','בעלי חיים','גוף האדם','מתמטיקה','חידות ואתגרים','טכנולוגיה','בינה מלאכותית','גאוגרפיה','מפות','היסטוריה','אוכל ומטבח','אומנות','מוזיקה','ספורט'];
+ const TAGS=['חנוכה','פסח','פורים','ראש השנה','יום העצמאות','חגים','מדעים','פיזיקה','חלל','טבע','בעלי חיים','גוף האדם','מתמטיקה','חידות ואתגרים','טכנולוגיה','בינה מלאכותית','גאוגרפיה','מפות','היסטוריה','כסף ופרסום','אוכל ומטבח','אומנות','מוזיקה','ספורט'];
  for(const d of data){for(const t of d.tags)if(!TAGS.includes(t))console.warn('Unknown tag:',t);d.tags.sort((a,b)=>TAGS.indexOf(a)-TAGS.indexOf(b));}
  let topic=null;const used=new Set(data.flatMap(d=>d.tags)),allTags=TAGS.filter(t=>used.has(t));
  const setTopic=t=>{topic=t;document.querySelectorAll('.topic,.tag').forEach(x=>x.setAttribute('aria-pressed',x.dataset.topic===(t??'')));apply()};
