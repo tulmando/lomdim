@@ -33,13 +33,17 @@ h2{font-size:26px;font-weight:600;line-height:1.15;margin:0}
 .search input{width:100%;min-height:48px;padding:8px 46px 8px 16px;border:2px solid var(--outline);border-radius:20px;background:#fdfcfa;color:var(--ink);font:500 18px 'Baloo 2','Fredoka',sans-serif;box-shadow:0 3px 0 var(--outline)}
 .search input:focus-visible{outline:4px solid #774dc7;outline-offset:3px}
 .search svg{position:absolute;right:15px;top:50%;translate:0 -50%;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
-.ages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0}
-.ages legend{float:right;font-weight:600;margin-left:6px}
+.ages,.topics{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0}
+.ages legend,.topics legend{float:right;font-weight:600;margin-left:6px}
 .age{min-width:42px;min-height:42px;padding:4px 10px;border:2px solid var(--outline);border-radius:14px;background:#fdfcfa;color:var(--ink);font:600 17px 'Baloo 2','Fredoka',sans-serif;cursor:pointer}
 .age[aria-pressed=true]{background:#ffcf3f}
 .age:focus-visible{outline:4px solid #774dc7;outline-offset:3px}
 .empty{color:var(--muted);font-size:20px;text-align:center;padding:24px 0}
 .card[hidden]{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding:0;list-style:none}
+.tag{min-height:34px;padding:2px 12px;border:2px solid var(--outline);border-radius:12px;background:#efeaf8;color:var(--ink);font:500 15px 'Baloo 2','Fredoka',sans-serif;cursor:pointer}
+.tag:hover{background:#e2daf3}.tag[aria-pressed=true]{background:#ffcf3f}
+.tag:focus-visible{outline:4px solid #774dc7;outline-offset:3px}
 .idea{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:22px 26px;background:#fff6d6;border:2px dashed var(--outline);border-radius:26px}
 .idea h2{font-size:24px}.idea p{margin:4px 0 0;color:var(--muted);font-size:17px}
 .empty a{color:inherit}
@@ -54,14 +58,15 @@ footer a{color:inherit}
 
 <div class="filters" role="search">
  <label class="search"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">חיפוש</span>
-  <input id="q" type="search" placeholder="חיפוש: ירח, מפות, משושים..." autocomplete="off">
+  <input id="q" type="search" placeholder="חיפוש: ירח, מפות, חנוכה..." autocomplete="off">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></label>
  <fieldset class="ages" id="ages"><legend>גיל:</legend></fieldset>
+ <fieldset class="topics" id="topics"><legend>נושא:</legend></fieldset>
 </div>
-<p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל אחר או מילה אחרת, או <a href="https://docs.google.com/document/d/1KAjxsxzO2NL_MjzMVqXNSyvsJZ3-mDFgPPoUEmMGlKg/edit" target="_blank" rel="noopener">הציעו לנו רעיון</a>.</p>
+<p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל, נושא או מילה אחרת, או <a href="https://docs.google.com/document/d/1KAjxsxzO2NL_MjzMVqXNSyvsJZ3-mDFgPPoUEmMGlKg/edit" target="_blank" rel="noopener">הציעו לנו רעיון</a>.</p>
 
 <div class="grid">
- <article class="card">
+ <article class="card" data-tags="טבע,מדעים">
   <div class="art" style="background:#fbf0cf">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#3a2410" stroke-width="5" stroke-linejoin="round">
     <path d="M75 20 L107 38 V74 L75 92 L43 74 V38Z" fill="#f6b93b"/>
@@ -77,7 +82,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card">
+ <article class="card" data-tags="טכנולוגיה">
   <div class="art" style="background:#dff1ec">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <path d="M75 22 V8" fill="none"/><circle cx="75" cy="8" r="6" fill="#ffcf3f"/>
@@ -97,7 +102,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card">
+ <article class="card" data-tags="מדעים">
   <div class="art" style="background:#0d1730">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <circle cx="62" cy="88" r="44" fill="#5aa9c8"/><path d="M40 70c10-6 22-2 26 8s-4 16 4 22 2 14-10 14c-14-2-24-12-26-26" fill="#d9c96a" stroke="none"/><path d="M62 44a44 44 0 0 1 0 88z" fill="#0d1730" opacity=".55" stroke="none"/><circle cx="62" cy="88" r="44" fill="none"/>
@@ -114,7 +119,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card">
+ <article class="card" data-tags="טכנולוגיה">
   <div class="art" style="background:#fde3e0">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <rect x="40" y="12" width="70" height="126" rx="14" fill="#2b2238"/>
@@ -133,7 +138,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card">
+ <article class="card" data-tags="גאוגרפיה">
   <div class="art" style="background:#dceff5">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <circle cx="75" cy="75" r="56" fill="#5aa6c8"/>
@@ -150,7 +155,7 @@ footer a{color:inherit}
    </div>
   </div>
  </article>
- <article class="card">
+ <article class="card" data-tags="גאוגרפיה">
   <div class="art" style="background:#f6eed6">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <rect x="22" y="30" width="106" height="90" rx="14" fill="#fdfcfa"/>
@@ -168,7 +173,7 @@ footer a{color:inherit}
    </div>
   </div>
  </article>
- <article class="card">
+ <article class="card" data-tags="חנוכה,מדעים">
   <div class="art" style="background:#e6e3f7">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g transform="translate(75 75) scale(1.3) translate(-75 -75)"><g stroke="#2b2238" stroke-width="4" stroke-linejoin="round">
     <path d="M38 70a40 12 0 0 0 76 0" fill="none" stroke="#fdfcfa" stroke-width="4" stroke-linecap="round"/>
@@ -202,17 +207,26 @@ footer a{color:inherit}
 <script>
 // Filters: age (from each card's "גילאי X עד Y") and free text over title + subtitle.
 (()=>{
- const cards=[...document.querySelectorAll('.grid .card')],q=document.getElementById('q'),ages=document.getElementById('ages'),empty=document.getElementById('empty');
+ const cards=[...document.querySelectorAll('.grid .card')],q=document.getElementById('q'),ages=document.getElementById('ages'),topics=document.getElementById('topics'),empty=document.getElementById('empty');
  // Hebrew-friendly matching: lowercase, drop niqqud and geresh/quote marks, unify dashes and spaces.
  const norm=t=>t.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/["'׳״`]/g,'').replace(/[-–־]/g,' ').replace(/\s+/g,' ').trim();
  const data=cards.map(c=>{const meta=c.querySelector('.meta')?.textContent||'',m=meta.match(/(\d+)\D+(\d+)/);
-  return{c,lo:m?+m[1]:0,hi:m?+m[2]:99,text:norm((c.querySelector('h2')?.textContent||'')+' '+meta)}});
+  const tags=(c.dataset.tags||'').split(',').map(t=>t.trim()).filter(Boolean);
+  return{c,tags,lo:m?+m[1]:0,hi:m?+m[2]:99,text:norm((c.querySelector('h2')?.textContent||'')+' '+meta+' '+tags.join(' '))}});
+ // Topic tags: one chip row per card, plus a topic filter built from all tags in use.
+ let topic=null;const allTags=[...new Set(data.flatMap(d=>d.tags))];
+ const setTopic=t=>{topic=t;document.querySelectorAll('.topic,.tag').forEach(x=>x.setAttribute('aria-pressed',x.dataset.topic===(t??'')));apply()};
+ const mkTopic=(label,v)=>{const b=document.createElement('button');b.type='button';b.className='age topic';b.textContent=label;b.dataset.topic=v??'';b.setAttribute('aria-pressed',v===null);if(v===null)b.setAttribute('aria-label','כל הנושאים');b.onclick=()=>setTopic(v);topics.append(b)};
+ mkTopic('הכול',null);allTags.forEach(t=>mkTopic(t,t));
+ for(const d of data){if(!d.tags.length)continue;const ul=document.createElement('ul');ul.className='tags';ul.setAttribute('aria-label','נושאים');
+  for(const t of d.tags){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='tag';b.textContent=t;b.dataset.topic=t;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','להציג רק '+t);b.onclick=()=>setTopic(topic===t?null:t);li.append(b);ul.append(li)}
+  d.c.querySelector('.meta').after(ul)}
  const lo=Math.min(...data.map(d=>d.lo)),hi=Math.max(...data.map(d=>d.hi));let age=null;
  const mk=(label,v,aria)=>{const b=document.createElement('button');b.type='button';b.className='age';b.textContent=label;b.setAttribute('aria-pressed',v===null);if(aria)b.setAttribute('aria-label',aria);
   b.onclick=()=>{age=v;ages.querySelectorAll('.age').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()};ages.append(b)};
  mk('הכול',null,'כל הגילאים');for(let a=lo;a<=hi;a++)mk(String(a),a,'גיל '+a);
  function apply(){const words=norm(q.value).split(' ').filter(Boolean);let shown=0;
-  for(const d of data){const ok=(age===null||(age>=d.lo&&age<=d.hi))&&words.every(w=>d.text.includes(w));d.c.hidden=!ok;shown+=ok}
+  for(const d of data){const ok=(age===null||(age>=d.lo&&age<=d.hi))&&(topic===null||d.tags.includes(topic))&&words.every(w=>d.text.includes(w));d.c.hidden=!ok;shown+=ok}
   empty.hidden=shown>0}
  q.addEventListener('input',apply);
 })();
