@@ -66,7 +66,7 @@ footer a{color:inherit}
 <p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל, נושא או מילה אחרת, או <a href="https://docs.google.com/document/d/1KAjxsxzO2NL_MjzMVqXNSyvsJZ3-mDFgPPoUEmMGlKg/edit" target="_blank" rel="noopener">הציעו לנו רעיון</a>.</p>
 
 <div class="grid">
- <article class="card" data-tags="טבע,מדעים">
+ <article class="card" data-tags="טבע,בעלי חיים,מדעים,מתמטיקה">
   <div class="art" style="background:#fbf0cf">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#3a2410" stroke-width="5" stroke-linejoin="round">
     <path d="M75 20 L107 38 V74 L75 92 L43 74 V38Z" fill="#f6b93b"/>
@@ -82,7 +82,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card" data-tags="טכנולוגיה">
+ <article class="card" data-tags="טכנולוגיה,בינה מלאכותית">
   <div class="art" style="background:#dff1ec">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <path d="M75 22 V8" fill="none"/><circle cx="75" cy="8" r="6" fill="#ffcf3f"/>
@@ -102,7 +102,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card" data-tags="מדעים">
+ <article class="card" data-tags="מדעים,חלל">
   <div class="art" style="background:#0d1730">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <circle cx="62" cy="88" r="44" fill="#5aa9c8"/><path d="M40 70c10-6 22-2 26 8s-4 16 4 22 2 14-10 14c-14-2-24-12-26-26" fill="#d9c96a" stroke="none"/><path d="M62 44a44 44 0 0 1 0 88z" fill="#0d1730" opacity=".55" stroke="none"/><circle cx="62" cy="88" r="44" fill="none"/>
@@ -138,7 +138,7 @@ footer a{color:inherit}
   </div>
  </article>
 
- <article class="card" data-tags="גאוגרפיה">
+ <article class="card" data-tags="גאוגרפיה,מפות">
   <div class="art" style="background:#dceff5">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <circle cx="75" cy="75" r="56" fill="#5aa6c8"/>
@@ -155,7 +155,7 @@ footer a{color:inherit}
    </div>
   </div>
  </article>
- <article class="card" data-tags="גאוגרפיה">
+ <article class="card" data-tags="גאוגרפיה,מפות">
   <div class="art" style="background:#f6eed6">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g stroke="#2b2238" stroke-width="5" stroke-linejoin="round">
     <rect x="22" y="30" width="106" height="90" rx="14" fill="#fdfcfa"/>
@@ -173,7 +173,7 @@ footer a{color:inherit}
    </div>
   </div>
  </article>
- <article class="card" data-tags="חנוכה,מדעים">
+ <article class="card" data-tags="חנוכה,חגים,מדעים,פיזיקה">
   <div class="art" style="background:#e6e3f7">
    <svg viewBox="0 0 150 150" aria-hidden="true"><g transform="translate(75 75) scale(1.3) translate(-75 -75)"><g stroke="#2b2238" stroke-width="4" stroke-linejoin="round">
     <path d="M38 70a40 12 0 0 0 76 0" fill="none" stroke="#fdfcfa" stroke-width="4" stroke-linecap="round"/>
@@ -214,7 +214,10 @@ footer a{color:inherit}
   const tags=(c.dataset.tags||'').split(',').map(t=>t.trim()).filter(Boolean);
   return{c,tags,lo:m?+m[1]:0,hi:m?+m[2]:99,text:norm((c.querySelector('h2')?.textContent||'')+' '+meta+' '+tags.join(' '))}});
  // Topic tags: one chip row per card, plus a topic filter built from all tags in use.
- let topic=null;const allTags=[...new Set(data.flatMap(d=>d.tags))];
+ // The full topic list, in display order. The filter row shows only topics that at least one experience uses.
+ const TAGS=['חנוכה','פסח','פורים','ראש השנה','יום העצמאות','חגים','מדעים','פיזיקה','חלל','טבע','בעלי חיים','גוף האדם','מתמטיקה','חידות ואתגרים','טכנולוגיה','בינה מלאכותית','גאוגרפיה','מפות','היסטוריה','אוכל ומטבח','אומנות','מוזיקה','ספורט'];
+ for(const d of data){for(const t of d.tags)if(!TAGS.includes(t))console.warn('Unknown tag:',t);d.tags.sort((a,b)=>TAGS.indexOf(a)-TAGS.indexOf(b));}
+ let topic=null;const used=new Set(data.flatMap(d=>d.tags)),allTags=TAGS.filter(t=>used.has(t));
  const setTopic=t=>{topic=t;document.querySelectorAll('.topic,.tag').forEach(x=>x.setAttribute('aria-pressed',x.dataset.topic===(t??'')));apply()};
  const mkTopic=(label,v)=>{const b=document.createElement('button');b.type='button';b.className='age topic';b.textContent=label;b.dataset.topic=v??'';b.setAttribute('aria-pressed',v===null);if(v===null)b.setAttribute('aria-label','כל הנושאים');b.onclick=()=>setTopic(v);topics.append(b)};
  mkTopic('הכול',null);allTags.forEach(t=>mkTopic(t,t));
