@@ -40,6 +40,9 @@ h2{font-size:26px;font-weight:600;line-height:1.15;margin:0}
 .age:focus-visible{outline:4px solid #774dc7;outline-offset:3px}
 .empty{color:var(--muted);font-size:20px;text-align:center;padding:24px 0}
 .card[hidden]{display:none}
+.idea{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:22px 26px;background:#fff6d6;border:2px dashed var(--outline);border-radius:26px}
+.idea h2{font-size:24px}.idea p{margin:4px 0 0;color:var(--muted);font-size:17px}
+.empty a{color:inherit}
 footer{margin-top:48px;color:var(--muted);font-size:15px;line-height:1.6}
 footer a{color:inherit}
 </style>
@@ -55,7 +58,7 @@ footer a{color:inherit}
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></label>
  <fieldset class="ages" id="ages"><legend>גיל:</legend></fieldset>
 </div>
-<p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל אחר או מילה אחרת.</p>
+<p class="empty" id="empty" hidden>לא מצאנו חוויה מתאימה. נסו גיל אחר או מילה אחרת, או <a href="https://docs.google.com/document/d/1KAjxsxzO2NL_MjzMVqXNSyvsJZ3-mDFgPPoUEmMGlKg/edit" target="_blank" rel="noopener">הציעו לנו רעיון</a>.</p>
 
 <div class="grid">
  <article class="card">
@@ -166,6 +169,11 @@ footer a{color:inherit}
   </div>
  </article>
 </div>
+
+<section class="idea" aria-labelledby="idea-h">
+ <div><h2 id="idea-h">יש לכם רעיון למשחק?</h2><p>על מה הילדים שלכם סקרנים? כתבו לנו, ואולי נבנה את זה בפעם הבאה.</p></div>
+ <a class="btn" href="https://docs.google.com/document/d/1KAjxsxzO2NL_MjzMVqXNSyvsJZ3-mDFgPPoUEmMGlKg/edit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>להציע רעיון</a>
+</section>
 
 <footer>
  המשחקים עובדים בדפדפן, במחשב או בטאבלט. אין איסוף נתונים ואין שליחת תשובות.<br>
