@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סקירת תיוגים · Tag review</title>
+<style>
+@font-face{font-family:'Fredoka';src:url(assets/fonts/Fredoka.ttf) format('truetype');font-weight:300 700}
+:root{--ink:#23202e;--muted:#5d5868;--paper:#f6f1e6;--card:#fdfcfa;--line:#e4dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 'Fredoka',sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:34px;margin:0 0 4px;font-weight:600}
+h2{font-size:24px;margin:34px 0 12px;font-weight:600}
+.en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:15px;display:block}
+.sub{color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid #242722;border-radius:18px;overflow:hidden;box-shadow:0 4px 0 #242722}
+th,td{text-align:right;padding:12px 14px;border-bottom:2px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:15px;background:#f1ebdd}
+tr:last-child td{border-bottom:0}
+.num{color:var(--muted);font-weight:600;width:36px}
+.title{font-weight:600;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;flex-direction:column;align-items:center;padding:3px 10px;border:2px solid #242722;border-radius:12px;background:#efeaf8;font-weight:500;line-height:1.25}
+.chip .en{font-size:12px;display:block}
+.chip.new{background:#fff1c4}
+.chip.drop{background:#f3f3f3;text-decoration:line-through;opacity:.7}
+.unused{background:#f6f6f6;border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:15px;color:var(--muted);margin:10px 0 0}
+.note{background:#fff6dd;border-right:5px solid #fdae1c;border-radius:12px;padding:10px 14px;margin:8px 0 0;font-size:16px}
+.q{font-size:15px;color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>סקירת תיוגים <span class="en">Tag review: every experience on the home page, with its suggested tags</span></h1>
+<p class="sub">קובץ עבודה מקומי. לא מקושר מהאתר. <span class="en">Local working file, not linked from the site.</span></p>
+
+<h2>החוויות <span class="en">The experiences (7)</span></h2>
+<table>
+<thead><tr><th>#</th><th>חוויה <span class="en">Experience</span></th><th>גיל <span class="en">Ages</span></th><th>תיוגים מוצעים <span class="en">Suggested tags</span></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="legend">
+ <span class="chip">מדעים<span class="en">tag on the site</span></span>
+</div>
+
+<h2>רשימת התיוגים המלאה <span class="en">The full tag list (24)</span></h2>
+<p class="sub">מקווקו: אין עדיין חוויה עם התיוג, ולכן הוא מוסתר בסינון באתר. <span class="en">Dashed: no experience uses it yet, so the site's filter hides it.</span></p>
+<div class="chips" id="all"></div>
+
+<h2>החלטות <span class="en">Decisions (2026-12-04)</span></h2>
+<ol id="questions"></ol>
+
+<footer>כשמוסיפים חוויה חדשה, מעדכנים כאן ובשדה <code>data-tags</code> של הכרטיס ב־<code>index.html</code>. רשימת התיוגים המלאה נמצאת ב־<code>TAGS</code> שם. <span class="en">When adding an experience, update this page and the card's <code>data-tags</code> in <code>index.html</code>. The full list lives in <code>TAGS</code> there.</span></footer>
+</div>
+<script>
+const EN={'חנוכה':'Hanukkah','פסח':'Passover','פורים':'Purim','ראש השנה':'Rosh Hashanah','יום העצמאות':'Independence Day','חגים':'Holidays','מדעים':'Science','פיזיקה':'Physics','חלל':'Space','טבע':'Nature','בעלי חיים':'Animals','גוף האדם':'Human body','מתמטיקה':'Math','חידות ואתגרים':'Puzzles & challenges','טכנולוגיה':'Technology','בינה מלאכותית':'AI','גאוגרפיה':'Geography','מפות':'Maps','היסטוריה':'History','כסף ופרסום':'Money & ads','אוכל ומטבח':'Food & cooking','אומנות':'Art','מוזיקה':'Music','ספורט':'Sports'};
+const TAGS=Object.keys(EN);
+const X=[
+ {he:'למה דבורים בונות משושים?',en:'Why do bees build hexagons?',ages:'6–9',tags:['מדעים','טבע','בעלי חיים','מתמטיקה','חידות ואתגרים'],extra:[]},
+ {he:'איך ג׳מיני וצ׳אט GPT יודעים מה לענות?',en:'How do Gemini and ChatGPT know what to answer?',ages:'7–9',tags:['טכנולוגיה','בינה מלאכותית'],extra:[]},
+ {he:'למה אפשר לראות את הירח ביום?',en:'Why can we see the Moon in daytime?',ages:'7–9',tags:['מדעים','חלל'],extra:[]},
+ {he:'למה משפיענים מראים לנו צעצועים חדשים?',en:'Why do influencers show us new toys?',ages:'7–10',tags:['טכנולוגיה','כסף ופרסום'],extra:[],note:'הוחלט: נוסף תיוג חדש, "כסף ופרסום". <span class="en">Decided: added a new tag, "Money & ads".</span>'},
+ {he:'כמה יבשות יש על כדור הארץ?',en:'How many continents are there on Earth?',ages:'7–8',tags:['גאוגרפיה','מפות'],extra:[]},
+ {he:'למה יש כל כך הרבה סוגים של מפות?',en:'Why are there so many kinds of maps?',ages:'11–12',tags:['גאוגרפיה','מפות','מתמטיקה'],extra:[],note:'הוחלט: נוסף "מתמטיקה" (הטלות וקנה מידה). <span class="en">Decided: added "Math" (projections and scale).</span>'},
+ {he:'למה סביבון לא נופל כשהוא מסתובב?',en:'Why doesn\'t a spinning dreidel fall?',ages:'7–10',tags:['חנוכה','חגים','מדעים','פיזיקה'],extra:[]},
+];
+const chip=(t,cls='')=>`<span class="chip ${cls}">${t}<span class="en">${EN[t]||''}</span></span>`;
+document.getElementById('rows').innerHTML=X.map((x,i)=>`<tr><td class="num">${i+1}</td><td><div class="title">${x.he}</div><span class="en">${x.en}</span>${x.note?`<div class="note">${x.note}</div>`:''}</td><td dir="ltr" style="text-align:right;white-space:nowrap">${x.ages}</td><td><div class="chips">${x.tags.map(t=>chip(t)).join('')}${x.extra.map(t=>chip(t,'new')).join('')}</div></td></tr>`).join('');
+const used=new Set(X.flatMap(x=>x.tags));
+document.getElementById('all').innerHTML=TAGS.map(t=>chip(t,used.has(t)?'':'unused')).join('');
+document.getElementById('questions').innerHTML=[
+ 'תיוג רחב (חגים, מדעים) מופיע לצד תיוג צר (חנוכה, פיזיקה). <span class="en">A broad tag (Holidays, Science) appears alongside a narrow one (Hanukkah, Physics).</span>',
+ 'כל התיוגים נשמרים ברשימה, אבל בסינון מוצגים רק תיוגים שיש להם לפחות חוויה אחת. <span class="en">All tags stay in the list; the filter shows only tags with at least one experience.</span>',
+ 'החיפוש הטקסטי מוצא גם לפי תיוגים, לא רק לפי הכותרת. <span class="en">Text search matches tags as well as titles.</span>',
+ 'גאוגרפיה ומפות נשארים שני תיוגים נפרדים. <span class="en">Geography and Maps stay separate.</span>',
+].map(q=>`<li class="q">${q}</li>`).join('');
+</script>
+</body>
+</html>
