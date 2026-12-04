@@ -31,6 +31,7 @@ index.html            Hebrew home page (GitHub Pages)
 assets/fonts/         Baloo 2 and Fredoka fonts with their OFL licenses
 skills/               Agent skills used to make the experiences
   marble-translate/   Translate a Marble experience between languages (with evals)
+  create/             End-to-end: build a Hebrew experience, QA it, tag it and open a PR
 marble/               Experiences built with the Marble Builder skill
   CREDITS.md          Attribution for Marble material
   <experience>/index.html     the game
