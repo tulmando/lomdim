@@ -20,6 +20,7 @@ Free interactive learning experiences for kids, in Hebrew.
 | מה היה המסלול של המכבים מהרי מודיעין ועד ירושלים? (What was the Maccabees' route from Modiin to Jerusalem?) | 7–11 | [marble/maccabees](marble/maccabees/) | [parents.html](marble/maccabees/parents.html) |
 | איך העבירו הודעות סודיות ופקודות קרב לפני שהיו טלפונים? (How were secret messages and battle orders sent before phones?) | 7–10 | [marble/secret-messages](marble/secret-messages/) | [parents.html](marble/secret-messages/parents.html) |
 | איך בינה מלאכותית הופכת סיפור לתמונה, לסרטון או למשחק? (How does AI turn a story into a picture, a video or a game?) | 7–9 | [marble/ai-builder](marble/ai-builder/) | [parents.html](marble/ai-builder/parents.html) |
+| מה רואים מהטיילת על החומות? (What do you see from the Ramparts Walk?) | 7–9 | [marble/walls-promenade](marble/walls-promenade/) | [parents.html](marble/walls-promenade/parents.html) |
 
 `marble/moon-visit` is Marble's [Moon visit](https://withmarble.com/marble-builder/examples/moon-visit/) example, converted from English to Hebrew with the [`marble-translate`](skills/marble-translate/) skill.
 
